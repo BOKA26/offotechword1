@@ -12,6 +12,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Le nom est requis").max(100, "Le nom doit contenir moins de 100 caractères"),
+  email: z.string().trim().email("Email invalide").max(255, "L'email doit contenir moins de 255 caractères"),
+  phone: z.string().trim().min(1, "Le téléphone est requis").max(20, "Le téléphone doit contenir moins de 20 caractères"),
+  projectType: z.string().min(1, "Veuillez sélectionner un type de projet"),
+  message: z.string().trim().min(1, "Le message est requis").max(1000, "Le message doit contenir moins de 1000 caractères")
+});
 
 export const Contact = () => {
   const { toast } = useToast();
@@ -22,23 +32,59 @@ export const Contact = () => {
     projectType: "",
     message: ""
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Create WhatsApp message
-    const whatsappMessage = `Bonjour, je m'appelle ${formData.name}.%0A%0AEmail: ${formData.email}%0ATéléphone: ${formData.phone}%0AType de projet: ${formData.projectType}%0A%0AMessage: ${formData.message}`;
-    const whatsappUrl = `https://wa.me/2250748223307?text=${whatsappMessage}`;
-    
-    // Open WhatsApp
-    window.open(whatsappUrl, '_blank');
-    
-    toast({
-      title: "Redirection vers WhatsApp",
-      description: "Votre message va être envoyé via WhatsApp.",
-    });
-    
-    setFormData({ name: "", email: "", phone: "", projectType: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      // Validate form data
+      const validatedData = contactSchema.parse(formData);
+
+      // Save to database
+      const { error } = await supabase
+        .from('contact_requests')
+        .insert({
+          name: validatedData.name,
+          email: validatedData.email,
+          phone: validatedData.phone,
+          project_type: validatedData.projectType,
+          message: validatedData.message
+        });
+
+      if (error) throw error;
+
+      // Create WhatsApp message
+      const whatsappMessage = `Bonjour, je m'appelle ${encodeURIComponent(formData.name)}.%0A%0AEmail: ${encodeURIComponent(formData.email)}%0ATéléphone: ${encodeURIComponent(formData.phone)}%0AType de projet: ${encodeURIComponent(formData.projectType)}%0A%0AMessage: ${encodeURIComponent(formData.message)}`;
+      const whatsappUrl = `https://wa.me/2250748223307?text=${whatsappMessage}`;
+      
+      // Open WhatsApp
+      window.open(whatsappUrl, '_blank');
+      
+      toast({
+        title: "Message enregistré !",
+        description: "Votre demande a été enregistrée et vous allez être redirigé vers WhatsApp.",
+      });
+      
+      setFormData({ name: "", email: "", phone: "", projectType: "", message: "" });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        toast({
+          title: "Erreur de validation",
+          description: error.issues[0].message,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Erreur",
+          description: "Une erreur est survenue lors de l'enregistrement. Veuillez réessayer.",
+          variant: "destructive"
+        });
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -122,8 +168,8 @@ export const Contact = () => {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full">
-                Envoyer via WhatsApp
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? "Enregistrement..." : "Envoyer via WhatsApp"}
               </Button>
             </form>
           </Card>
