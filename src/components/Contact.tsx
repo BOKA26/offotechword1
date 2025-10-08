@@ -36,14 +36,18 @@ export const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("Form submit started");
     setIsSubmitting(true);
 
     try {
+      console.log("Form data:", formData);
+      
       // Validate form data
       const validatedData = contactSchema.parse(formData);
+      console.log("Validation passed:", validatedData);
 
       // Save to database
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('contact_requests')
         .insert({
           name: validatedData.name,
@@ -51,9 +55,15 @@ export const Contact = () => {
           phone: validatedData.phone,
           project_type: validatedData.projectType,
           message: validatedData.message
-        });
+        })
+        .select();
 
-      if (error) throw error;
+      console.log("Supabase response:", { data, error });
+
+      if (error) {
+        console.error("Supabase error:", error);
+        throw error;
+      }
 
       toast({
         title: "Message envoyé !",
@@ -62,6 +72,7 @@ export const Contact = () => {
       
       setFormData({ name: "", email: "", phone: "", projectType: "", message: "" });
     } catch (error) {
+      console.error("Error caught:", error);
       if (error instanceof z.ZodError) {
         toast({
           title: "Erreur de validation",
@@ -77,6 +88,7 @@ export const Contact = () => {
       }
     } finally {
       setIsSubmitting(false);
+      console.log("Form submit finished");
     }
   };
 
