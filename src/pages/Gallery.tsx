@@ -3,28 +3,41 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
+import projetEcommerce from "@/assets/gallery/projet-ecommerce.png";
+import atelierNocode from "@/assets/gallery/atelier-nocode.png";
+import formationAbidjan from "@/assets/gallery/formation-abidjan.png";
+import chatbotDeployment from "@/assets/gallery/chatbot-deployment.png";
+import certificats from "@/assets/gallery/certificats.png";
+import formationNotion from "@/assets/gallery/formation-notion.png";
+
 const galleryItems = [
   {
-    title: "Déploiement d'un chatbot IA client",
-    description: "Automatisation du support client avec IA"
-  },
-  {
-    title: "Session de formation IA à Abidjan",
-    description: "Formation ChatGPT & outils IA"
-  },
-  {
-    title: "Atelier d'automatisation no-code",
-    description: "Workshop Make & Zapier"
-  },
-  {
-    title: "Remise de certificats à nos apprenants IA",
-    description: "Certification IA sans code"
-  },
-  {
+    image: projetEcommerce,
     title: "Projet d'automatisation e-commerce",
     description: "Intégration IA pour boutique en ligne"
   },
   {
+    image: atelierNocode,
+    title: "Atelier d'automatisation no-code",
+    description: "Workshop Make & Zapier"
+  },
+  {
+    image: formationAbidjan,
+    title: "Session de formation IA à Abidjan",
+    description: "Formation ChatGPT & outils IA"
+  },
+  {
+    image: chatbotDeployment,
+    title: "Déploiement d'un chatbot IA client",
+    description: "Automatisation du support client avec IA"
+  },
+  {
+    image: certificats,
+    title: "Remise de certificats à nos apprenants IA",
+    description: "Certification IA sans code"
+  },
+  {
+    image: formationNotion,
     title: "Formation avancée Notion AI",
     description: "Maîtriser Notion avec l'IA"
   }
@@ -32,7 +45,7 @@ const galleryItems = [
 
 const Gallery = () => {
   const handleWhatsAppContact = () => {
-    window.open("https://wa.me/2250748223307", "_blank");
+    window.open("https://wa.me/22557705986", "_blank");
   };
 
   return (
@@ -50,9 +63,13 @@ const Gallery = () => {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
               {galleryItems.map((item, index) => (
-                <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                    <span className="text-4xl">🤖</span>
+                <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow group">
+                  <div className="relative overflow-hidden">
+                    <img 
+                      src={item.image} 
+                      alt={item.title}
+                      className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
                   </div>
                   <div className="p-6">
                     <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
