@@ -20,7 +20,7 @@ export const ChatInterface = ({ isOpen, onClose }: ChatInterfaceProps) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Bonjour ! Je suis l'assistant IA d'Offotechword. Comment puis-je vous aider aujourd'hui ?"
+      content: "Bonjour ! Je suis l'assistant IA d'Offotechword, votre agence d'automatisation et de solutions IA sans code en Côte d'Ivoire. Je peux vous renseigner sur nos services d'automatisation, nos chatbots IA, nos formations, et bien plus. Comment puis-je vous aider aujourd'hui ?"
     }
   ]);
   const [input, setInput] = useState("");

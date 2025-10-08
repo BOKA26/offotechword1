@@ -1,26 +1,26 @@
 import { Card } from "@/components/ui/card";
-import { Bot, Zap, Shield, Globe } from "lucide-react";
+import { Zap, Shield, Brain, Sparkles } from "lucide-react";
 
 const features = [
   {
-    icon: Bot,
-    title: "IA Avancée",
-    description: "Chatbot intelligent alimenté par les dernières technologies d'IA pour des conversations naturelles"
+    icon: Brain,
+    title: "Intégration d'outils IA",
+    description: "Nous intégrons les meilleurs outils IA pour automatiser vos processus métiers"
+  },
+  {
+    icon: Sparkles,
+    title: "Création de chatbots intelligents",
+    description: "Des assistants virtuels disponibles 24/7 pour vos clients"
   },
   {
     icon: Zap,
-    title: "Réponses Instantanées",
-    description: "Obtenez des réponses rapides et précises à toutes vos questions en temps réel"
+    title: "Automatisation de processus",
+    description: "Simplifiez vos opérations avec des flux de travail automatisés"
   },
   {
     icon: Shield,
-    title: "Sécurisé et Fiable",
-    description: "Vos données sont protégées avec les plus hauts standards de sécurité"
-  },
-  {
-    icon: Globe,
-    title: "Disponible 24/7",
-    description: "Un assistant virtuel toujours disponible pour répondre à vos besoins"
+    title: "Formation et accompagnement IA",
+    description: "Apprenez à maîtriser les outils IA sans compétences techniques"
   }
 ];
 
@@ -30,25 +30,31 @@ export const Features = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Fonctionnalités Puissantes
+            Ce que nous faisons
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Découvrez comment Offotechword peut transformer votre expérience de communication
+            Des solutions IA sur mesure pour transformer votre business
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className="p-6 hover:shadow-lg transition-shadow animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+            <Card key={index} className="p-8 hover:shadow-lg transition-all">
               <div className="mb-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <feature.icon className="h-6 w-6 text-primary" />
+                <div className="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <feature.icon className="h-8 w-8 text-primary" />
                 </div>
               </div>
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
+              <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
               <p className="text-muted-foreground">{feature.description}</p>
             </Card>
           ))}
+        </div>
+
+        <div className="text-center mt-16">
+          <p className="text-2xl font-bold text-accent">
+            Offotechword, votre passerelle vers la productivité du futur.
+          </p>
         </div>
       </div>
     </section>
