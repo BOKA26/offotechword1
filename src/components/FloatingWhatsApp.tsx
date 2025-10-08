@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 
 export const FloatingWhatsApp = () => {
   const handleWhatsAppClick = () => {
-    window.open("https://wa.me/2250757705986", "_blank");
+    window.open("https://wa.me/22557705986", "_blank");
   };
 
   return (
