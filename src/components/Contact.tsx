@@ -55,16 +55,9 @@ export const Contact = () => {
 
       if (error) throw error;
 
-      // Create WhatsApp message
-      const whatsappMessage = `Bonjour, je m'appelle ${encodeURIComponent(formData.name)}.%0A%0AEmail: ${encodeURIComponent(formData.email)}%0ATéléphone: ${encodeURIComponent(formData.phone)}%0AType de projet: ${encodeURIComponent(formData.projectType)}%0A%0AMessage: ${encodeURIComponent(formData.message)}`;
-      const whatsappUrl = `https://wa.me/2250748223307?text=${whatsappMessage}`;
-      
-      // Open WhatsApp
-      window.open(whatsappUrl, '_blank');
-      
       toast({
-        title: "Message enregistré !",
-        description: "Votre demande a été enregistrée et vous allez être redirigé vers WhatsApp.",
+        title: "Message envoyé !",
+        description: "Votre demande a été enregistrée avec succès. Nous vous contacterons bientôt.",
       });
       
       setFormData({ name: "", email: "", phone: "", projectType: "", message: "" });
@@ -169,7 +162,7 @@ export const Contact = () => {
                 />
               </div>
               <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting ? "Enregistrement..." : "Envoyer via WhatsApp"}
+                {isSubmitting ? "Envoi en cours..." : "Envoyer le message"}
               </Button>
             </form>
           </Card>
