@@ -3,7 +3,7 @@ import { MessageSquareText, Linkedin, Facebook, Mail } from "lucide-react";
 
 export const Footer = () => {
   const handleWhatsApp = () => {
-    window.open("https://wa.me/2250748223307", "_blank");
+    window.open("https://wa.me/2250757705986", "_blank");
   };
 
   return (
@@ -62,7 +62,7 @@ export const Footer = () => {
                 <Facebook className="h-5 w-5 text-primary" />
               </a>
               <a
-                href="mailto:contact@offotechword.com"
+                href="mailto:bsk@offotchword.com"
                 className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors"
                 aria-label="Email"
               >

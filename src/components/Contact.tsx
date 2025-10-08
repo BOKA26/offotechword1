@@ -174,7 +174,7 @@ export const Contact = () => {
               </div>
               <div>
                 <h3 className="font-semibold mb-1">Email</h3>
-                <p className="text-muted-foreground">contact@offotechword.com</p>
+                <p className="text-muted-foreground">bsk@offotchword.com</p>
               </div>
             </Card>
 
@@ -184,7 +184,7 @@ export const Contact = () => {
               </div>
               <div>
                 <h3 className="font-semibold mb-1">Téléphone</h3>
-                <p className="text-muted-foreground">+225 07 48 22 33 07</p>
+                <p className="text-muted-foreground">+225 07 57 70 59 86</p>
               </div>
             </Card>
 
