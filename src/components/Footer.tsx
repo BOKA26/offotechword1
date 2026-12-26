@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MessageSquareText, Linkedin, Facebook, Mail } from "lucide-react";
+import { MessageSquareText } from "lucide-react";
 
 export const Footer = () => {
   const handleWhatsApp = () => {
@@ -38,7 +38,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Suivez-nous</h4>
+            <h4 className="font-semibold mb-4">Écrivez-nous</h4>
             <div className="flex gap-4">
               <button
                 onClick={handleWhatsApp}
@@ -47,27 +47,6 @@ export const Footer = () => {
               >
                 <MessageSquareText className="h-5 w-5 text-primary" />
               </button>
-              <a
-                href="#"
-                className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5 text-primary" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5 text-primary" />
-              </a>
-              <a
-                href="mailto:bsk@offotchword.com"
-                className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="h-5 w-5 text-primary" />
-              </a>
             </div>
           </div>
         </div>

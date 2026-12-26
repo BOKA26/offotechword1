@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Phone, MapPin, Clock } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -180,16 +180,6 @@ export const Contact = () => {
           </Card>
 
           <div className="space-y-6">
-            <Card className="p-6 flex items-start gap-4">
-              <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Mail className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-semibold mb-1">Email</h3>
-                <p className="text-muted-foreground">bsk@offotchword.com</p>
-              </div>
-            </Card>
-
             <Card className="p-6 flex items-start gap-4">
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                 <Phone className="h-6 w-6 text-primary" />

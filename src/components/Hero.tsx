@@ -11,7 +11,7 @@ export const Hero = ({ onOpenChat }: HeroProps) => {
       <div className="container mx-auto text-center">
         <div className="max-w-4xl mx-auto animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Offotechword – L'IA sans code au service de votre succès
+            L'IA sans code au service de votre succès
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-8">
             Nous aidons les entreprises, startups et indépendants à tirer parti de l'intelligence artificielle 

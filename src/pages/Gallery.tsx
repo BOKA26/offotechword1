@@ -3,12 +3,12 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-import projetEcommerce from "@/assets/gallery/projet-ecommerce.png";
-import atelierNocode from "@/assets/gallery/atelier-nocode.png";
-import formationAbidjan from "@/assets/gallery/formation-abidjan.png";
-import chatbotDeployment from "@/assets/gallery/chatbot-deployment.png";
-import certificats from "@/assets/gallery/certificats.png";
-import formationNotion from "@/assets/gallery/formation-notion.png";
+import projetEcommerce from "@/assets/gallery/projet-ecommerce.jpg";
+import atelierNocode from "@/assets/gallery/atelier-nocode.jpg";
+import formationAbidjan from "@/assets/gallery/formation-abidjan.jpg";
+import chatbotDeployment from "@/assets/gallery/chatbot-deployment.jpg";
+import certificats from "@/assets/gallery/certificats.jpg";
+import formationNotion from "@/assets/gallery/formation-notion.jpg";
 
 const galleryItems = [
   {
@@ -45,7 +45,7 @@ const galleryItems = [
 
 const Gallery = () => {
   const handleWhatsAppContact = () => {
-    window.open("https://wa.me/22557705986", "_blank");
+    window.open("https://wa.me/2250757705986", "_blank");
   };
 
   return (

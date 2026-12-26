@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     question: "Comment puis-je vous contacter ?",
-    answer: "Vous pouvez nous contacter par WhatsApp au +225 07 48 22 33 07, par email à contact@offotechword.com, ou via le formulaire de contact sur notre site. Nous sommes disponibles du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00."
+    answer: "Vous pouvez nous contacter par WhatsApp au +225 07 48 22 33 07, ou via le formulaire de contact sur notre site. Nous sommes disponibles du lundi au vendredi de 8h00 à 18h00 et le samedi de 9h00 à 13h00."
   }
 ];
 

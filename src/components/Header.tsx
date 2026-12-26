@@ -12,7 +12,7 @@ export const Header = () => {
     { label: "À propos", path: "/about" },
     { label: "Services", path: "/services" },
     { label: "Galerie", path: "/gallery" },
-    { label: "Témoignages", path: "/testimonials" },
+    { label: "Engagements", path: "/engagements" },
     { label: "FAQ", path: "/faq" },
     { label: "Contact", path: "/contact" }
   ];
